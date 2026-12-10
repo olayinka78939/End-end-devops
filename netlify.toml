@@ -1,0 +1,15 @@
+# Three-tier app:
+#   presentation  -> static files in public/ served from Netlify's CDN
+#   application   -> Netlify Functions in netlify/functions/ (/api/*)
+#   data          -> Netlify Database (Postgres); migrations in netlify/database/migrations/
+[build]
+  # No compile step for the frontend; functions are bundled automatically by Netlify.
+  command = "echo 'No frontend build step: publishing public/'"
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "22"
