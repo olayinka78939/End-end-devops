@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Release Tracker · End-to-End DevOps</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">▲</span>
+      <div>
+        <h1>Release Tracker</h1>
+        <p class="sub">Three-tier demo · static frontend → API functions → Postgres</p>
+      </div>
+    </div>
+    <div class="tiers" aria-label="System health">
+      <span class="tier" id="tier-web"><i></i>Web</span>
+      <span class="tier" id="tier-api"><i></i>API</span>
+      <span class="tier" id="tier-db"><i></i>Database</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel form-panel">
+      <h2>Log a deployment</h2>
+      <form id="create-form" autocomplete="off">
+        <label>Service<input name="service" required maxlength="100" placeholder="checkout-api" /></label>
+        <label>Version<input name="version" required maxlength="50" placeholder="v1.4.2" /></label>
+        <label>Environment
+          <select name="environment">
+            <option value="dev">dev</option>
+            <option value="staging" selected>staging</option>
+            <option value="production">production</option>
+          </select>
+        </label>
+        <label>Status
+          <select name="status">
+            <option value="pending">pending</option>
+            <option value="in_progress">in progress</option>
+            <option value="succeeded">succeeded</option>
+            <option value="failed">failed</option>
+            <option value="rolled_back">rolled back</option>
+          </select>
+        </label>
+        <label>Deployed by<input name="deployedBy" maxlength="100" placeholder="your name" /></label>
+        <label class="wide">Notes<textarea name="notes" rows="2" maxlength="1000" placeholder="What changed?"></textarea></label>
+        <button type="submit" class="primary">Add deployment</button>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-head">
+        <h2>Deployments</h2>
+        <div class="filters" role="tablist" aria-label="Filter by environment">
+          <button data-env="" class="active">All</button>
+          <button data-env="dev">dev</button>
+          <button data-env="staging">staging</button>
+          <button data-env="production">production</button>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div id="list" class="list" aria-live="polite"><p class="empty">Loading…</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Presentation: Netlify CDN</span><span>Application: Netlify Functions</span><span>Data: Netlify Database (Postgres)</span>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

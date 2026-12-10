@@ -1,0 +1,18 @@
+{
+  "name": "end-end-devops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Three-tier release tracker: static frontend, Netlify Functions API, Netlify Database (Postgres)",
+  "type": "module",
+  "scripts": {
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "drizzle-orm": "^1.0.0-beta.22"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^7.0.0",
+    "drizzle-kit": "^1.0.0-beta.22"
+  }
+}
